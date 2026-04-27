@@ -2,7 +2,8 @@
 
 > Manage, monitor, and orchestrate your AI coding agents from a unified SaaS dashboard.
 
-![AgentHub Dashboard](https://via.placeholder.com/1200x600/6366f1/ffffff?text=AgentHub+Dashboard)
+![AgentHub Dashboard](
+  ![Dashboard](./frontend/public/screenshots/dashboard.png?raw=true))
 
 ---
 
@@ -630,20 +631,33 @@ Reference them in this README like:
 ![Dashboard](frontend/public/screenshots/dashboard.png)
 ```
 
-### What screenshots to take and how
+## Screenshots
 
-Take these 7 screenshots after the app is running with seed data:
+> Screenshots are served from the `frontend/public/screenshots/` directory.
 
-| # | File name | Page URL | What to show |
-|---|---|---|---|
-| 1 | `login.png` | `/login` | The login card centered on the page |
-| 2 | `signup.png` | `/signup` | The signup form with all fields visible |
-| 3 | `dashboard.png` | `/dashboard` | Stats cards at top + recent sessions list below |
-| 4 | `agents.png` | `/agents` | At least 2 agent cards in the grid with type badges |
-| 5 | `sessions.png` | `/sessions` | Session list with mixed statuses (running, completed, failed) |
-| 6 | `session-detail.png` | `/sessions/:id` | A completed session showing stats + log terminal |
-| 7 | `logs.png` | `/logs` | The dark terminal log viewer with several entries |
-| 8 | `settings.png` | `/settings` | Profile section + Slack webhook field visible |
+### Login
+![Login](./frontend/public/screenshots/login.png?raw=true)
+
+### Signup
+![Signup](./frontend/public/screenshots/signup.png?raw=true)
+
+### Dashboard
+![Dashboard](./frontend/public/screenshots/dashboard.png?raw=true)
+
+### Agents
+![Agents](./frontend/public/screenshots/agents.png?raw=true)
+
+### Sessions
+![Sessions](./frontend/public/screenshots/sessions.png?raw=true)
+
+### Session Detail
+![Session Detail](./frontend/public/screenshots/session-detail.png?raw=true)
+
+### Logs
+![Logs](./frontend/public/screenshots/logs.png?raw=true)
+
+### Settings
+![Settings](./frontend/public/screenshots/settings.png?raw=true)
 
 ### Tips for good screenshots
 
