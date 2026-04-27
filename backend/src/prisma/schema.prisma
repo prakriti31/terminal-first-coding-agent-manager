@@ -1,0 +1,147 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  password      String?
+  alias         String    @unique
+  name          String
+  avatar        String?
+  googleId      String?   @unique
+  role          Role      @default(USER)
+  slackWebhook  String?
+  emailNotify   Boolean   @default(true)
+  slackNotify   Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  agents        Agent[]
+  sessions      Session[]
+  logs          Log[]
+  notifications Notification[]
+
+  @@map("users")
+}
+
+model Agent {
+  id          String      @id @default(uuid())
+  userId      String
+  name        String
+  description String?
+  type        AgentType
+  status      AgentStatus @default(ACTIVE)
+  config      Json        @default("{}")
+  apiKey      String?
+  endpoint    String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessions Session[]
+
+  @@map("agents")
+}
+
+model Session {
+  id          String        @id @default(uuid())
+  agentId     String
+  userId      String
+  title       String
+  status      SessionStatus @default(RUNNING)
+  prompt      String?
+  output      String?
+  tokensUsed  Int           @default(0)
+  cost        Float         @default(0)
+  duration    Int?          // seconds
+  startedAt   DateTime      @default(now())
+  endedAt     DateTime?
+  metadata    Json          @default("{}")
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  agent  Agent  @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  logs   Log[]
+
+  @@map("sessions")
+}
+
+model Log {
+  id        String   @id @default(uuid())
+  sessionId String?
+  userId    String
+  level     LogLevel @default(INFO)
+  message   String
+  metadata  Json     @default("{}")
+  source    String?
+  createdAt DateTime @default(now())
+
+  session Session? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("logs")
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  type      NotificationType
+  title     String
+  message   String
+  read      Boolean          @default(false)
+  metadata  Json             @default("{}")
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notifications")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum AgentType {
+  CLAUDE_CODE
+  GITHUB_COPILOT
+  CURSOR
+  OPENAI_CODEX
+  CUSTOM
+}
+
+enum AgentStatus {
+  ACTIVE
+  INACTIVE
+  DEPRECATED
+}
+
+enum SessionStatus {
+  RUNNING
+  COMPLETED
+  FAILED
+  PAUSED
+  CANCELLED
+}
+
+enum LogLevel {
+  DEBUG
+  INFO
+  WARN
+  ERROR
+}
+
+enum NotificationType {
+  SESSION_COMPLETE
+  SESSION_FAILED
+  BUDGET_ALERT
+  AGENT_DOWN
+  SYSTEM
+}
