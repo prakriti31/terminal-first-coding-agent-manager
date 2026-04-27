@@ -2,9 +2,6 @@
 
 > Manage, monitor, and orchestrate your AI coding agents from a unified SaaS dashboard.
 
-![AgentHub Dashboard](
-  ![Dashboard](./frontend/public/screenshots/dashboard.png?raw=true))
-
 ---
 
 ## Table of Contents
